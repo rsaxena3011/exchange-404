@@ -2,7 +2,7 @@
 
 A haunted 404 error page for the **hax.baby 404 Hackathon** ("The missing page files"), built in the 24-hour sprint of 29–30 November 2026.
 
-**One-line pitch:** a missing URL is a misrouted long-distance call landing on an abandoned 1970s manual switchboard. Patch the cord into Jack 404 and the exchange prints you a trunk slip for the call that never existed — then puts you through to Home.
+**One-line pitch:** a missing URL is a misrouted long-distance call landing on an abandoned 1970s manual switchboard. Patch the cord into Jack 404 and the exchange prints you a trunk slip for the call that never existed — the slip carries you home.
 
 ## The world
 
@@ -19,8 +19,8 @@ A haunted 404 error page for the **hax.baby 404 Hackathon** ("The missing page f
 
 ## Stack & 404 routing
 
-- **Astro 7 (static output) + vanilla TypeScript/CSS**, deployed on **Vercel** (free tier).
-- `src/pages/404.astro` compiles to a root `dist/404.html`. With no rewrites, no SPA routing, and no catch-all configured, Vercel serves `404.html` in place with HTTP 404 for every unmatched route. All asset paths are root-relative (`/assets/...`), so nested missing URLs never break CSS/JS.
+- **Astro 7 (static output) + vanilla TypeScript/CSS**, deployed on **GitHub Pages**.
+- `src/pages/404.astro` compiles to a root `dist/404.html`. With no rewrites, no SPA routing, and no catch-all configured, GitHub Pages serves `dist/404.html` in place with HTTP 404 for every unmatched route. All asset paths are root-relative (`/assets/...`), so nested missing URLs never break CSS/JS.
 - Real 200 pages: `/`, `/about`, `/directory`, `/archive`.
 - Explicitly avoided: React, Next.js, SPA routing, wildcard catch-alls, Service Workers, any backend/database/runtime AI API.
 

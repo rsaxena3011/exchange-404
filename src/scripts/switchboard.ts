@@ -109,7 +109,10 @@ function suggestRoute(path: string): { path: string; name: string } {
 
 /* --- main --- */
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const path = window.location.pathname;
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rawPath = window.location.pathname;
+const path = rawPath === BASE ? '/' : rawPath.startsWith(BASE + '/') ? rawPath.slice(BASE.length) : rawPath;
+const withBase = (p: string): string => (p === '/' ? BASE + '/' : BASE + p);
 const seed = fnv1a(path);
 const rng = mulberry32(seed);
 
@@ -129,7 +132,7 @@ if (suggestedEl) {
   suggestedEl.textContent = '';
   const label = document.createTextNode('Nearest working line: ');
   const link = document.createElement('a');
-  link.href = suggested.path;
+  link.href = withBase(suggested.path);
   link.textContent = `${suggested.name} (${suggested.path})`;
   const tail = document.createTextNode(' — the exchange thinks this is where you meant to go.');
   suggestedEl.append(label, link, tail);
@@ -212,18 +215,18 @@ function coilD(from: { x: number; y: number }): string {
   const y = from.y;
   return `M ${x} ${y} c -14 8, 14 16, 0 24 c -14 8, 14 16, 0 24 c -10 6, 10 12, 0 18`;
 }
-let cordTarget: { x: number; y: number } | null = null;
+let cordTargetEl: Element | null = null;
 function drawCord(progress: number): void {
   if (!wrap || !cordLayer || !cordPath || !cordPlug || !plugDot) return;
   sizeCordLayer();
   const from = wrapPoint(plugDot);
-  if (!cordTarget) {
+  if (!cordTargetEl) {
     cordPath.setAttribute('d', coilD(from));
     cordPlug.setAttribute('cx', String(from.x));
     cordPlug.setAttribute('cy', String(from.y + 66));
     return;
   }
-  const to = cordTarget;
+  const to = wrapPoint(cordTargetEl);
   const ease = 1 - Math.pow(1 - progress, 3);
   const endX = from.x + (to.x - from.x) * ease;
   const endY = from.y + (to.y - from.y) * ease;
@@ -232,8 +235,8 @@ function drawCord(progress: number): void {
   cordPlug.setAttribute('cx', String(endX));
   cordPlug.setAttribute('cy', String(endY));
 }
-function animateCordTo(target: { x: number; y: number }): void {
-  cordTarget = target;
+function animateCordTo(target: Element): void {
+  cordTargetEl = target;
   if (reducedMotion) {
     drawCord(1);
     return;
@@ -290,6 +293,8 @@ let scopeRunning = false;
 function wakeScope(): void {
   if (scopeRunning) return;
   scopeRunning = true;
+  const scopeLabel = document.querySelector('.scope-label');
+  if (scopeLabel) scopeLabel.textContent = 'CARRIER · 40.4 MHz · LIVE';
   if (reducedMotion) {
     drawScope(0);
     return;
@@ -375,7 +380,7 @@ const logPlaque = document.getElementById('log-plaque') as HTMLButtonElement | n
 const operatorLog = document.getElementById('operator-log') as HTMLElement | null;
 function updateLogPlaque(): void {
   if (!logPlaque) return;
-  if (patchCount === 0) return;
+  if (patchCount === 0 && !logUnlocked) return;
   logPlaque.hidden = false;
   if (logUnlocked) {
     logPlaque.disabled = false;
@@ -388,6 +393,7 @@ function updateLogPlaque(): void {
 function unlockLog(): void {
   if (logUnlocked) return;
   logUnlocked = true;
+  if (operatorLog) operatorLog.hidden = false;
   updateLogPlaque();
   announce('The Night Operator’s Log is open.');
 }
@@ -395,6 +401,7 @@ if (logPlaque) {
   logPlaque.addEventListener('click', () => {
     if (!logUnlocked || !operatorLog) return;
     operatorLog.hidden = false;
+    logPlaque.setAttribute('aria-expanded', 'true');
     logPlaque.textContent = 'Operator’s Log — open';
     announce('The Night Operator’s Log is open.');
   });
@@ -418,12 +425,12 @@ jacks.forEach((jack) => {
     const name = jack.dataset.name || route;
     clearPatched();
     jack.classList.add('patched');
-    animateCordTo(wrapPoint(jack));
+    animateCordTo(jack);
     relayClick();
     announce(`Patched into ${name}. Putting you through.`);
     const delay = reducedMotion ? 0 : 650;
     window.setTimeout(() => {
-      window.location.href = route;
+      window.location.href = withBase(route);
     }, delay);
   });
 });
@@ -432,8 +439,10 @@ if (jack404) {
   jack404.addEventListener('click', () => {
     clearPatched();
     jack404.classList.add('patched');
-    animateCordTo(wrapPoint(jack404));
+    animateCordTo(jack404);
     wakeScope();
+    const incoming = document.querySelector('.incoming');
+    if (incoming) incoming.textContent = 'Your incoming call — patched into Jack 404.';
     relayClick();
     patchCount += 1;
     printSlip();
