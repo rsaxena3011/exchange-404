@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="404 — No subscriber at this jack" description="This page doesn't exist. Exchange 404 caught your lost call — patch the cord into Jack 404 for your trunk slip, or head straight home.">
+  <link slot="head" rel="stylesheet" href="/assets/switchboard.css" />
+
+  <p class="plaque">Exchange 404 · The Last Transmission</p>
+  <h1 class="error-line">This page doesn&rsquo;t exist.</h1>
+  <p class="error-sub">No subscriber at this jack. The number you called was never connected — but the exchange caught your call anyway, and the operator is still on shift.</p>
+
+  <div class="switchboard">
+    <p class="call-strip" aria-label="Broken address">
+      <span class="strip-label">NO SUBSCRIBER AT THIS JACK —</span>
+      <span class="strip-path" id="broken-path">an address with no subscriber</span>
+    </p>
+
+    <div class="home-row">
+      <a class="btn btn-primary" href="/">Connect to Home</a>
+      <a class="btn btn-quiet" href="/directory">Open the directory</a>
+    </div>
+    <p class="suggested" id="suggested-route">
+      Nearest working line: <a href="/directory">Directory</a> — every real route on this site.
+    </p>
+
+    <p class="audio-row">
+      <button type="button" class="audio-toggle" id="audio-toggle" aria-pressed="false">AUDIO: OFF</button>
+      <span class="audio-note">Sound stays off until you switch it on. No audio on load, ever.</span>
+    </p>
+
+    <div class="patchboard-wrap">
+      <h2>The patchboard</h2>
+      <p>One cord hangs from your incoming call. Patch it into a jack. A working jack puts you through; <strong>Jack 404</strong> prints your trunk slip.</p>
+      <svg class="cord-layer" id="cord-layer" aria-hidden="true" focusable="false"></svg>
+      <ul class="jacks" id="jacks">
+        <li><button type="button" class="jack" data-route="/" data-name="Home"><span class="jack-hole" aria-hidden="true"></span><span class="jack-name">HOME</span><span class="jack-sub">Line 01 · /</span></button></li>
+        <li><button type="button" class="jack" data-route="/about" data-name="About"><span class="jack-hole" aria-hidden="true"></span><span class="jack-name">ABOUT</span><span class="jack-sub">Line 02 · /about</span></button></li>
+        <li><button type="button" class="jack" data-route="/directory" data-name="Directory"><span class="jack-hole" aria-hidden="true"></span><span class="jack-name">DIRECTORY</span><span class="jack-sub">Line 03 · /directory</span></button></li>
+        <li><button type="button" class="jack" data-route="/archive" data-name="Archive"><span class="jack-hole" aria-hidden="true"></span><span class="jack-name">ARCHIVE</span><span class="jack-sub">Line 04 · /archive</span></button></li>
+        <li><button type="button" class="jack jack-dead" id="jack-404" aria-label="Jack 404, the dead line. Patch the cord to print your intercepted trunk slip."><span class="jack-hole" aria-hidden="true"></span><span class="jack-name">JACK 404</span><span class="jack-sub">The Dead Line</span></button></li>
+      </ul>
+      <p class="incoming"><span class="plug-dot" aria-hidden="true"></span><span>Your incoming call — one coiled cord, waiting to be patched.</span></p>
+    </div>
+
+    <div class="scope-box">
+      <p class="scope-label" aria-hidden="true">CARRIER · 40.4 MHz · STANDBY</p>
+      <canvas id="scope" width="640" height="90" aria-hidden="true"></canvas>
+      <p class="visually-hidden" id="scope-desc">Oscilloscope. Silent until you patch Jack 404, when it draws the carrier wave of your lost call.</p>
+    </div>
+
+    <section class="slip" id="slip" hidden aria-labelledby="slip-title">
+      <span class="slip-plaque">Exhibit No. 404</span>
+      <h2 id="slip-title">Intercepted Trunk Slip</h2>
+      <dl>
+        <dt>Caller asked for</dt>
+        <dd id="slip-path">—</dd>
+        <dt>Waveform fingerprint</dt>
+        <dd><svg id="slip-wave" class="slip-wave" width="260" height="48" viewBox="0 0 260 48" role="img" aria-label="Waveform fingerprint of your lost call"></svg></dd>
+        <dt>Exchange time</dt>
+        <dd id="slip-time">—</dd>
+        <dt>Overheard on the line</dt>
+        <dd><blockquote id="slip-fragment">—</blockquote></dd>
+      </dl>
+      <p class="slip-voice">We kept its absence.</p>
+      <p><span class="stamp">Unanswered</span></p>
+      <div class="slip-actions">
+        <button type="button" class="btn" id="copy-slip">Copy slip</button>
+        <a class="btn btn-primary" href="/">Return Home</a>
+      </div>
+    </section>
+
+    <div class="log-plaque-row">
+      <button type="button" class="log-plaque" id="log-plaque" hidden disabled>Operator&rsquo;s Log — 3 patches to open</button>
+    </div>
+    <section class="operator-log" id="operator-log" hidden aria-labelledby="log-title">
+      <h3 id="log-title">Night Operator&rsquo;s Log</h3>
+      <p><em>02:14 — the last transmission went out and never came back. I stayed because someone has to answer the calls that have nowhere else to go. Every lost address is a person who meant to be somewhere. I print their slip, I keep their absence, and I walk them home. The board is old and the lines are thin, but the way back is still lit. If you are reading this, you found the one secret this exchange keeps: nobody is ever really lost here. — The Operator</em></p>
+    </section>
+
+    <p class="visually-hidden" aria-live="polite" id="announcer"></p>
+    <noscript><p>The switchboard&rsquo;s patch interaction needs JavaScript. The way home does not: <a href="/">Connect to Home</a> works without it.</p></noscript>
+  </div>
+
+  <script>import '../scripts/switchboard';</script>
+</Base>

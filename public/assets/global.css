@@ -1,0 +1,173 @@
+/* Exchange 404 — global styles. Palette verbatim from the Haunted brief:
+   #12090c Blackout cabinet / #f1e6d6 Station lettering /
+   #ff5c61 Recording ink / #9dff7a Tuning phosphor. Brass: #b08d57.
+   No external fonts, images, or scripts — everything procedural. */
+
+:root {
+  --cabinet: #12090c;
+  --cabinet-2: #1d0f13;
+  --lettering: #f1e6d6;
+  --lettering-dim: #c9bba6;
+  --ink: #ff5c61;
+  --phosphor: #9dff7a;
+  --brass: #b08d57;
+  --brass-dark: #7a5f33;
+  --line: #3a232a;
+  --focus: #ffd479;
+  --tap: 48px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--cabinet);
+  color: var(--lettering);
+}
+
+body {
+  margin: 0;
+  font-family: "Courier New", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, #2a1218 0%, transparent 60%),
+    var(--cabinet);
+  min-height: 100vh;
+}
+
+a { color: var(--phosphor); }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--lettering);
+  color: var(--cabinet);
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: baseline;
+}
+.site-title {
+  color: var(--lettering);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+.site-sub { color: var(--lettering-dim); font-size: 0.8rem; letter-spacing: 0.08em; }
+.site-nav { margin-left: auto; display: flex; gap: 1rem; flex-wrap: wrap; }
+.site-nav a { color: var(--lettering-dim); text-decoration: none; }
+.site-nav a:hover { color: var(--phosphor); }
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+h1, h2, h3 { line-height: 1.25; letter-spacing: 0.02em; }
+h1 { font-size: 1.9rem; margin: 0.25rem 0 1rem; }
+h2 { font-size: 1.3rem; margin: 2rem 0 0.5rem; color: var(--lettering); }
+p { margin: 0.6rem 0; }
+
+.lede { color: var(--lettering-dim); font-size: 1.05rem; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.25rem 2rem;
+  color: var(--lettering-dim);
+  font-size: 0.85rem;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+.site-footer a { color: var(--lettering-dim); }
+
+/* Engraved brass plaque */
+.plaque {
+  display: inline-block;
+  border: 1px solid var(--brass);
+  background: linear-gradient(180deg, #2a1c0e, #1a120a);
+  color: var(--brass);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 3px;
+}
+
+/* Big buttons — 48px minimum tap targets */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0.6rem 1.25rem;
+  border: 2px solid var(--phosphor);
+  background: transparent;
+  color: var(--phosphor);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.btn:hover { background: rgba(157, 255, 122, 0.12); }
+.btn-primary {
+  background: var(--phosphor);
+  color: #0c1a06;
+  border-color: var(--phosphor);
+}
+.btn-primary:hover { background: #b8ff9e; }
+.btn-quiet {
+  border-color: var(--line);
+  color: var(--lettering-dim);
+}
+.btn-quiet:hover { border-color: var(--lettering-dim); background: transparent; }
+
+/* Directory listing */
+.lines { list-style: none; padding: 0; margin: 1rem 0; }
+.lines li {
+  border-bottom: 1px dashed var(--line);
+  padding: 0.7rem 0;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.lines .line-no { color: var(--ink); min-width: 4ch; }
+.lines a { color: var(--lettering); }
+.lines .note { color: var(--lettering-dim); font-size: 0.9rem; }
+
+/* Archive slips — small static cards */
+.slip-mini {
+  border: 1px solid var(--line);
+  background: var(--cabinet-2);
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+}
+.slip-mini .slip-no { color: var(--brass); letter-spacing: 0.14em; font-size: 0.8rem; }
+.slip-mini blockquote { margin: 0.5rem 0; font-style: italic; color: var(--lettering); }
+.slip-mini .slip-meta { color: var(--lettering-dim); font-size: 0.85rem; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.55rem; }
+  .site-sub { display: none; }
+}
