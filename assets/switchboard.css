@@ -239,3 +239,103 @@
   .slip { transition: none; transform: none; }
   .jack { transition: none; }
 }
+
+/* Glazed observation window. Its SVG reserves its height before the cord is measured. */
+.operator-window {
+  position: relative;
+  margin: 1.35rem 0 0;
+  padding: 5px;
+  border: 1px solid #725941;
+  border-radius: 4px;
+  background: linear-gradient(170deg, #69523c, #332925 28%, #251b19 78%, #66503b);
+  box-shadow: inset 0 1px #897257, 0 2px 5px #10090b;
+  pointer-events: none;
+}
+.operator-window svg {
+  display: block;
+  width: 100%;
+  height: clamp(136px, 27vw, 190px);
+  background: #16191a;
+}
+.operator-window::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  box-shadow: inset 0 3px 8px #080a0cc9, inset 0 0 16px #0d0a0b66;
+}
+.operator-head { transform-origin: 289px 132px; }
+.operator-dust { opacity: .45; }
+
+/* Inset jewel lenses sit inside the existing socket bezels. */
+.jack-hole { position: relative; }
+.jack-hole::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  top: -9px;
+  left: calc(50% - 2.5px);
+  border-radius: 50%;
+  background: #e1b57c;
+  box-shadow: 0 0 5px #d79b57;
+}
+.jack-dead .jack-hole::after { background: #ff9c87; box-shadow: 0 0 6px #d64e43; }
+.jack.patched .jack-hole::after { background: #daffc8; box-shadow: 0 0 7px #9dff7a; }
+.jack-dead.patched .jack-hole::after { background: #ffd6c3; box-shadow: 0 0 8px #ff665b; }
+.incoming .plug-dot {
+  background: radial-gradient(circle at 35% 30%, #f5dba4, #b68d52 44%, #594226 85%);
+  box-shadow: 0 0 8px #d99f5e55;
+}
+.scope-box { position: relative; isolation: isolate; }
+.scope-box::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(#91c7850c 1px, transparent 1px) 0 0 / 100% 16px,
+    linear-gradient(90deg, #91c7850c 1px, transparent 1px) 0 0 / 24px 100%,
+    radial-gradient(ellipse at 50% 70%, #293b24 0%, transparent 74%);
+  opacity: .65;
+}
+
+.slip .slip-wave { max-width: 100%; height: auto; }
+.slip .slip-plaque { color: #604822; }
+.slip .stamp { color: #913135; }
+.slip .btn:focus-visible { outline-color: #58391a; }
+/* The paper and its controls are immediately visible. Only ink is staged. */
+.slip.show { transition: none; }
+.slip dt:nth-of-type(2), .slip dd:nth-of-type(2) { --print-delay: 160ms; }
+.slip dt:nth-of-type(3), .slip dd:nth-of-type(3) { --print-delay: 320ms; }
+.slip dt:nth-of-type(4), .slip dd:nth-of-type(4) { --print-delay: 480ms; }
+.slip-voice { --print-delay: 640ms; }
+.slip .stamp { --print-delay: 740ms; }
+
+@keyframes operator-listen { 50% { transform: rotate(2deg); } }
+@keyframes room-relay { 0%, 66%, 86%, 100% { opacity: .32; } 75% { opacity: .94; } }
+@keyframes room-dust { to { transform: translate(9px, -7px); opacity: .22; } }
+@keyframes socket-light { 0%, 68%, 82%, 100% { opacity: .88; } 74% { opacity: .44; } }
+@keyframes carrier-halo { to { opacity: .34; } }
+@keyframes slip-ink { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .operator-head { animation: operator-listen 11s ease-in-out infinite; }
+  .operator-relay { animation: room-relay 6.7s ease-in-out infinite; }
+  .operator-dust { animation: room-dust 9s ease-in-out infinite alternate; }
+  .jack-hole::after { animation: socket-light 5.7s ease-in-out infinite; }
+  .jacks li:nth-child(2n) .jack-hole::after { animation-delay: -2.4s; }
+  .jacks li:nth-child(3n) .jack-hole::after { animation-delay: -1.2s; }
+  .jack-dead .jack-hole::after { animation-duration: 7.3s; }
+  .jack.patched .jack-hole::after { animation: none; }
+  .scope-box::before { animation: carrier-halo 6s ease-in-out infinite alternate; }
+  .slip-printing :is(dt, dd, .slip-voice, .stamp) {
+    animation: slip-ink 150ms steps(5, end) var(--print-delay, 0ms) backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .operator-head, .operator-relay, .operator-dust, .jack-hole::after, .scope-box::before,
+  .slip-printing :is(dt, dd, .slip-voice, .stamp) { animation: none; transition: none; }
+  .operator-dust { display: none; }
+}
