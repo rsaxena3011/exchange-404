@@ -220,6 +220,7 @@ function coilD(from: { x: number; y: number }): string {
   return `M ${x} ${y} c -14 8, 14 16, 0 24 c -14 8, 14 16, 0 24 c -10 6, 10 12, 0 18`;
 }
 let cordTargetEl: Element | null = null;
+let cordFrame: number | undefined;
 function drawCord(progress: number): void {
   if (!wrap || !cordLayer || !cordPath || !cordPlug || !plugDot) return;
   sizeCordLayer();
@@ -241,6 +242,7 @@ function drawCord(progress: number): void {
 }
 function animateCordTo(target: Element): void {
   cordTargetEl = target;
+  if (cordFrame !== undefined) window.cancelAnimationFrame(cordFrame);
   if (reducedMotion) {
     drawCord(1);
     return;
@@ -250,9 +252,9 @@ function animateCordTo(target: Element): void {
   const step = (now: number) => {
     const p = Math.min((now - start) / dur, 1);
     drawCord(p);
-    if (p < 1) requestAnimationFrame(step);
+    if (p < 1) cordFrame = requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
+  cordFrame = requestAnimationFrame(step);
 }
 window.addEventListener('resize', () => drawCord(1));
 drawCord(0);
@@ -343,6 +345,7 @@ function printSlip(): void {
   slip.hidden = false;
   requestAnimationFrame(() => slip.classList.add('show'));
 }
+let copyTimer: number | undefined;
 const copyBtn = document.getElementById('copy-slip') as HTMLButtonElement | null;
 if (copyBtn) {
   copyBtn.addEventListener('click', async () => {
@@ -371,7 +374,8 @@ if (copyBtn) {
       }
       ta.remove();
     }
-    window.setTimeout(() => {
+    if (copyTimer !== undefined) window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => {
       copyBtn.textContent = 'Copy slip';
     }, 2000);
   });
@@ -388,7 +392,9 @@ function updateLogPlaque(): void {
   logPlaque.hidden = false;
   if (logUnlocked) {
     logPlaque.disabled = false;
-    logPlaque.textContent = 'Operator’s Log — open';
+    const isOpen = operatorLog ? !operatorLog.hidden : false;
+    logPlaque.setAttribute('aria-expanded', String(isOpen));
+    logPlaque.textContent = isOpen ? 'Operator’s Log — open' : 'Operator’s Log — closed';
   } else {
     logPlaque.disabled = true;
     logPlaque.textContent = `Operator’s Log — ${Math.max(0, 3 - patchCount)} patch${3 - patchCount === 1 ? '' : 'es'} to open`;
@@ -405,10 +411,9 @@ function unlockLog(announceIt = true): void {
 if (logPlaque) {
   logPlaque.addEventListener('click', () => {
     if (!logUnlocked || !operatorLog) return;
-    operatorLog.hidden = false;
-    logPlaque.setAttribute('aria-expanded', 'true');
-    logPlaque.textContent = 'Operator’s Log — open';
-    announce('The Night Operator’s Log is open.');
+    operatorLog.hidden = !operatorLog.hidden;
+    updateLogPlaque();
+    announce(operatorLog.hidden ? 'The Night Operator’s Log is closed.' : 'The Night Operator’s Log is open.');
   });
 }
 let typed = '';
@@ -447,8 +452,6 @@ if (jack404) {
     if (navTimer !== undefined) window.clearTimeout(navTimer);
     clearPatched();
     jack404.classList.add('patched');
-    animateCordTo(jack404);
-    wakeScope();
     const incomingText = document.querySelector('.incoming-text');
     if (incomingText) incomingText.textContent = 'Your incoming call — patched into Jack 404.';
     relayClick();
@@ -457,6 +460,8 @@ if (jack404) {
     const logJustOpened = patchCount >= 3 && !logUnlocked;
     if (logJustOpened) unlockLog(false);
     updateLogPlaque();
+    animateCordTo(jack404);
+    wakeScope();
     announce(logJustOpened ? `Jack 404 patched. Your intercepted trunk slip for ${path} is printing. The Night Operator’s Log is open.` : `Jack 404 patched. Your intercepted trunk slip for ${path} is printing.`);
   });
 }

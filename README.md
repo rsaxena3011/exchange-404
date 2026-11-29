@@ -28,7 +28,7 @@ A haunted 404 error page for the **hax.baby 404 Hackathon** ("The missing page f
 
 ```sh
 npm install
-npm run dev      # local dev server at localhost:4321 (dev serves at root; base '/exchange-404' applies to the production build)
+npm run dev      # local dev server at localhost:4321/exchange-404/ (base applies to dev and build alike)
 npm run build    # production build to ./dist/
 npm run preview  # preview the production build
 ```
