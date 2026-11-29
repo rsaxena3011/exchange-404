@@ -20,7 +20,7 @@ A haunted 404 error page for the **hax.baby 404 Hackathon** ("The missing page f
 ## Stack & 404 routing
 
 - **Astro 7 (static output) + vanilla TypeScript/CSS**, deployed on **GitHub Pages**.
-- `src/pages/404.astro` compiles to a root `dist/404.html`. With no rewrites, no SPA routing, and no catch-all configured, GitHub Pages serves `dist/404.html` in place with HTTP 404 for every unmatched route. All asset paths are root-relative (`/assets/...`), so nested missing URLs never break CSS/JS.
+- `src/pages/404.astro` compiles to `dist/404.html`. With no rewrites, no SPA routing, and no catch-all configured, GitHub Pages serves `dist/404.html` in place with HTTP 404 for every unmatched route. All asset paths carry the `/exchange-404` base (`/exchange-404/assets/...`), so nested missing URLs never break CSS/JS. The `gh-pages` branch carries an empty `.nojekyll` so Pages serves the `_astro/` bundle.
 - Real 200 pages: `/`, `/about`, `/directory`, `/archive`.
 - Explicitly avoided: React, Next.js, SPA routing, wildcard catch-alls, Service Workers, any backend/database/runtime AI API.
 
@@ -28,7 +28,7 @@ A haunted 404 error page for the **hax.baby 404 Hackathon** ("The missing page f
 
 ```sh
 npm install
-npm run dev      # local dev server at localhost:4321
+npm run dev      # local dev server at localhost:4321 (dev serves at root; base '/exchange-404' applies to the production build)
 npm run build    # production build to ./dist/
 npm run preview  # preview the production build
 ```

@@ -118,7 +118,11 @@ const rng = mulberry32(seed);
 
 const announcer = document.getElementById('announcer') as HTMLElement | null;
 function announce(msg: string): void {
-  if (announcer) announcer.textContent = msg;
+  if (!announcer) return;
+  announcer.textContent = '';
+  window.requestAnimationFrame(() => {
+    if (announcer) announcer.textContent = msg;
+  });
 }
 
 /* Broken path, rendered as text only. */
@@ -390,12 +394,13 @@ function updateLogPlaque(): void {
     logPlaque.textContent = `Operator’s Log — ${Math.max(0, 3 - patchCount)} patch${3 - patchCount === 1 ? '' : 'es'} to open`;
   }
 }
-function unlockLog(): void {
+function unlockLog(announceIt = true): void {
   if (logUnlocked) return;
   logUnlocked = true;
   if (operatorLog) operatorLog.hidden = false;
+  if (logPlaque) logPlaque.setAttribute('aria-expanded', 'true');
   updateLogPlaque();
-  announce('The Night Operator’s Log is open.');
+  if (announceIt) announce('The Night Operator’s Log is open.');
 }
 if (logPlaque) {
   logPlaque.addEventListener('click', () => {
@@ -418,9 +423,11 @@ window.addEventListener('keydown', (ev) => {
 function clearPatched(): void {
   document.querySelectorAll('.jack.patched').forEach((el) => el.classList.remove('patched'));
 }
+let navTimer: number | undefined;
 const jacks = document.querySelectorAll<HTMLButtonElement>('.jack[data-route]');
 jacks.forEach((jack) => {
   jack.addEventListener('click', () => {
+    if (navTimer !== undefined) window.clearTimeout(navTimer);
     const route = jack.dataset.route || '/';
     const name = jack.dataset.name || route;
     clearPatched();
@@ -429,7 +436,7 @@ jacks.forEach((jack) => {
     relayClick();
     announce(`Patched into ${name}. Putting you through.`);
     const delay = reducedMotion ? 0 : 650;
-    window.setTimeout(() => {
+    navTimer = window.setTimeout(() => {
       window.location.href = withBase(route);
     }, delay);
   });
@@ -437,17 +444,19 @@ jacks.forEach((jack) => {
 const jack404 = document.getElementById('jack-404') as HTMLButtonElement | null;
 if (jack404) {
   jack404.addEventListener('click', () => {
+    if (navTimer !== undefined) window.clearTimeout(navTimer);
     clearPatched();
     jack404.classList.add('patched');
     animateCordTo(jack404);
     wakeScope();
-    const incoming = document.querySelector('.incoming');
-    if (incoming) incoming.textContent = 'Your incoming call — patched into Jack 404.';
+    const incomingText = document.querySelector('.incoming-text');
+    if (incomingText) incomingText.textContent = 'Your incoming call — patched into Jack 404.';
     relayClick();
     patchCount += 1;
     printSlip();
-    announce(`Jack 404 patched. Your intercepted trunk slip for ${path} is printing.`);
+    const logJustOpened = patchCount >= 3 && !logUnlocked;
+    if (logJustOpened) unlockLog(false);
     updateLogPlaque();
-    if (patchCount >= 3) unlockLog();
+    announce(logJustOpened ? `Jack 404 patched. Your intercepted trunk slip for ${path} is printing. The Night Operator’s Log is open.` : `Jack 404 patched. Your intercepted trunk slip for ${path} is printing.`);
   });
 }
