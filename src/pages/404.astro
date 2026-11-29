@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="404 — No subscriber at this jack" description="This page doesn't exist. Exchange 404 caught your lost call — patch the cord into Jack 404 for your trunk slip, or head straight home.">
-  <link slot="head" rel="stylesheet" href="/assets/switchboard.css" />
+  <link slot="head" rel="stylesheet" href={import.meta.env.BASE_URL + "/assets/switchboard.css"} />
 
   <p class="plaque">Exchange 404 · The Last Transmission</p>
   <h1 class="error-line">This page doesn&rsquo;t exist.</h1>
@@ -15,11 +15,11 @@ import Base from '../layouts/Base.astro';
     </p>
 
     <div class="home-row">
-      <a class="btn btn-primary" href="/">Connect to Home</a>
-      <a class="btn btn-quiet" href="/directory">Open the directory</a>
+      <a class="btn btn-primary" href={import.meta.env.BASE_URL + "/"}>Connect to Home</a>
+      <a class="btn btn-quiet" href={import.meta.env.BASE_URL + "/directory"}>Open the directory</a>
     </div>
     <p class="suggested" id="suggested-route">
-      Nearest working line: <a href="/directory">Directory</a> — every real route on this site.
+      Nearest working line: <a href={import.meta.env.BASE_URL + "/directory"}>Directory</a> — every real route on this site.
     </p>
 
     <p class="audio-row">
@@ -64,7 +64,7 @@ import Base from '../layouts/Base.astro';
       <p><span class="stamp">Unanswered</span></p>
       <div class="slip-actions">
         <button type="button" class="btn" id="copy-slip">Copy slip</button>
-        <a class="btn btn-primary" href="/">Return Home</a>
+        <a class="btn btn-primary" href={import.meta.env.BASE_URL + "/"}>Return Home</a>
       </div>
     </section>
 
@@ -77,7 +77,7 @@ import Base from '../layouts/Base.astro';
     </section>
 
     <p class="visually-hidden" aria-live="polite" id="announcer"></p>
-    <noscript><p>The switchboard&rsquo;s patch interaction needs JavaScript. The way home does not: <a href="/">Connect to Home</a> works without it.</p></noscript>
+    <noscript><p>The switchboard&rsquo;s patch interaction needs JavaScript. The way home does not: <a href={import.meta.env.BASE_URL + "/"}>Connect to Home</a> works without it.</p></noscript>
   </div>
 
   <script>import '../scripts/switchboard';</script>

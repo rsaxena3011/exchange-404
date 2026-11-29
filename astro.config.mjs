@@ -8,4 +8,7 @@ import { defineConfig } from 'astro/config';
 // catch-all, no server code that could mask a missing route as 200.
 export default defineConfig({
   output: 'static',
+  // GitHub Pages project site serves under /exchange-404/ — every
+  // root-relative URL must carry the base or it 404s on the live host.
+  base: '/exchange-404',
 });

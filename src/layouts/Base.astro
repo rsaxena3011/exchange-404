@@ -12,21 +12,21 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-    <link rel="stylesheet" href="/assets/global.css" />
+    <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + "/assets/favicon.svg"} />
+    <link rel="stylesheet" href={import.meta.env.BASE_URL + "/assets/global.css"} />
     <slot name="head" />
     <title>{title} — Exchange 404</title>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="site-title" href="/">EXCHANGE 404</a>
+      <a class="site-title" href={import.meta.env.BASE_URL + "/"}>EXCHANGE 404</a>
       <span class="site-sub" aria-hidden="true">· THE UNCLAIMED TRUNK SWITCHBOARD · EST. 1974</span>
       <nav class="site-nav" aria-label="Exchange directory">
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/directory">Directory</a>
-        <a href="/archive">Archive</a>
+        <a href={import.meta.env.BASE_URL + "/"}>Home</a>
+        <a href={import.meta.env.BASE_URL + "/about"}>About</a>
+        <a href={import.meta.env.BASE_URL + "/directory"}>Directory</a>
+        <a href={import.meta.env.BASE_URL + "/archive"}>Archive</a>
       </nav>
     </header>
     <main id="main">
@@ -34,7 +34,7 @@ const { title, description } = Astro.props;
     </main>
     <footer class="site-footer">
       <p>Exchange 404 — the last transmission. All artwork is procedural SVG and CSS made during the sprint; no third-party images, fonts, or audio.</p>
-      <p><a href="/about#disclosure">AI tools &amp; asset disclosure</a></p>
+      <p><a href={import.meta.env.BASE_URL + "/about#disclosure"}>AI tools &amp; asset disclosure</a></p>
     </footer>
   </body>
 </html>
