@@ -323,7 +323,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .operator-head { animation: operator-listen 11s ease-in-out infinite; }
   .operator-relay { animation: room-relay 6.7s ease-in-out infinite; }
-  .operator-dust { animation: room-dust 9s ease-in-out infinite alternate; }
   .jack-hole::after { animation: socket-light 5.7s ease-in-out infinite; }
   .jacks li:nth-child(2n) .jack-hole::after { animation-delay: -2.4s; }
   .jacks li:nth-child(3n) .jack-hole::after { animation-delay: -1.2s; }
@@ -338,4 +337,128 @@
   .operator-head, .operator-relay, .operator-dust, .jack-hole::after, .scope-box::before,
   .slip-printing :is(dt, dd, .slip-voice, .stamp) { animation: none; transition: none; }
   .operator-dust { display: none; }
+}
+
+/* Painted enamel, paper legends and piano keys from the night-service desk. */
+main:has(.night-service) { max-width: 55rem; padding-inline: clamp(.9rem, 3vw, 2rem); }
+.fault-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(.7rem, 3vw, 2rem);
+  border-block: 1px solid #91735b;
+  padding-block: 1rem;
+  background: linear-gradient(100deg, #42252b, #23141a 70%);
+}
+.fault-number {
+  color: #ff8779;
+  font: 900 clamp(2.8rem, 10vw, 6.5rem)/.95 Georgia, serif;
+  letter-spacing: -.095em;
+  padding: .1em .16em .1em .1em;
+  border-right: 1px solid #86624d;
+}
+.fault-kicker, .night-head h2, .line-keys legend, .roll-count {
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: .1em;
+}
+.fault-kicker { color: #e6bd94; font-size: .72rem; line-height: 1.35; margin: 0; }
+.fault-header h1 { font: bold clamp(1.35rem, 3.8vw, 2.55rem)/1.04 Georgia, serif; color: #fff0d9; margin: .25rem 0; }
+.fault-header .error-sub { font-size: .85rem; line-height: 1.4; color: #ecd9c2; margin: 0; }
+.switchboard {
+  margin-top: .65rem;
+  padding: clamp(.75rem, 2.2vw, 1.5rem);
+  background: linear-gradient(130deg, #363035, #332128 50%, #211920);
+  border-color: #846253;
+  box-shadow: inset 0 2px #a07f68, inset 0 0 0 4px #251b20, 0 8px 24px #08050888;
+}
+.call-strip { margin-top: .25rem; background: #1c191a; border-left: 4px solid #ff8779; }
+.strip-label { display: inline-block; }
+.home-row { margin-top: .75rem; gap: .5rem; }
+.home-row .btn { font-size: .9rem; letter-spacing: 0; padding-inline: .8rem; }
+.home-row .btn-quiet { border-color: #a58c76; color: #fff0d9; }
+.suggested { font-size: .83rem; color: #e7d6c1; }
+.night-service {
+  margin-top: 1.15rem;
+  padding: .65rem;
+  background: linear-gradient(120deg, #1b4445, #1a3539 55%, #202f37);
+  border: 1px solid #948677;
+  border-radius: 8px;
+  box-shadow: inset 0 1px #b8b5a1, inset 0 0 0 3px #142c30;
+}
+.night-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .2rem .45rem; }
+.night-head h2 { font-size: clamp(.95rem, 2.2vw, 1.22rem); color: #ffe8c2; margin: 0; }
+.night-head .audio-toggle { font-size: .74rem; padding: .3rem .65rem; color: #ffe3ae; border-color: #bca784; border-radius: 3px; background: #162c2d; }
+.night-head .audio-toggle[aria-pressed="true"] { color: #c4ffa4; border-color: #a7d591; }
+.night-glass {
+  overflow: hidden;
+  border-radius: 3px;
+  border: 3px solid #132628;
+  outline: 1px solid #877e68;
+  background: #172328;
+}
+.night-glass [hidden], .service-controls[hidden] { display: none; }
+.night-glass .operator-window { margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+.night-glass .operator-window::after { inset: 0; }
+.night-glass svg { display: block; width: 100%; height: clamp(145px, 28vw, 226px); }
+.line-keys { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .35rem; margin: .6rem 0 .75rem; padding: 0; border: 0; min-width: 0; }
+.line-keys legend { font-size: .72rem; color: #fae0b6; margin: 0 0 .35rem; padding: 0; }
+.line-keys button {
+  font: bold .88rem/1.2 "Courier New", monospace; color: #352921;
+  border: 1px solid #f3d8af; border-bottom: 4px solid #937251;
+  border-radius: 4px; background: linear-gradient(#ffecd0, #dec39b);
+  min-height: var(--tap); cursor: pointer;
+}
+.line-keys button[aria-pressed="true"] { background: #f2a797; border-color: #b47b64; box-shadow: inset 0 2px 4px #996755; }
+.line-keys button[aria-pressed="true"]::before { content: "• "; }
+.line-paper { padding: .65rem .8rem; background: #f6e5c7; border-left: 4px double #a26c57; color: #312b2d; }
+.roll-count { display: block; font-size: .72rem; color: #704534; }
+.line-reply { margin: .2rem 0 0; line-height: 1.35; font-family: Georgia, serif; font-size: 1.04rem; }
+.patchboard-wrap h2 { font: bold 1.65rem/1.15 Georgia, serif; color: #ffe8cc; }
+.jacks { gap: .55rem; }
+.jack {
+  width: 100%; max-width: none; aspect-ratio: auto; min-height: 100px;
+  border-radius: 6px; border: 1px solid #947765;
+  background: radial-gradient(ellipse at 50% 0%, #574248, #30262d 78%);
+  box-shadow: inset 0 2px #70595b, inset 0 -3px #21191c;
+}
+.jack .jack-hole {
+  margin-bottom: .18rem;
+  background: radial-gradient(circle at 52% 62%, #0a090d 36%, #443830 43%, #af9373 51%, #68564a 61%, #241c18 70%);
+  border: 2px solid #b09878;
+}
+.jack .jack-name { color: #fff1d9; }
+.jack .jack-sub { color: #e6d3bc; }
+.jack.jack-dead { border: 2px solid #ff9380; background: linear-gradient(#703e43, #482731); }
+.jack-dead .jack-name { color: #ffd6c8; }
+.cord-layer path { stroke: #c19763; }
+#jack-404 { scroll-margin-block: 1rem; }
+@media (max-width: 559px) {
+  .jacks li:last-child { grid-column: 1 / -1; }
+  .jack-dead { min-height: 82px; }
+  .home-row .btn { flex: 1 1 auto; }
+}
+@keyframes sea-drift { to { transform: translateX(6px); opacity: .4; } }
+@keyframes harbour-sweep { 50% { transform: scaleY(.65) rotate(2deg); opacity: .35; } }
+@keyframes porter-light { 50% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .night-ripples { animation: sea-drift 5s ease-in-out infinite alternate; }
+  .night-beam { transform-origin: 189px 49px; animation: harbour-sweep 8s ease-in-out infinite; }
+  .night-lantern { transform-origin: 394px 181px; animation: porter-light 5s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .night-ripples, .night-beam, .night-lantern { animation: none; transition: none; }
+}
+.returned-scarf { display: none; }
+.scarf-delivered .returned-scarf { display: inline; }
+.forward-scarf {
+  margin-top: .55rem; min-height: var(--tap); max-width: 100%;
+  border: 1px solid #f4bfb0; border-radius: 4px; padding: .4rem .65rem;
+  background: #613d43; color: #ffebd4; font: bold .85rem/1.3 monospace; cursor: pointer;
+}
+.fault-number { letter-spacing: -.06em; }
+.strip-path { display: block; overflow-wrap: anywhere; word-break: normal; }
+@media (max-width: 559px) {
+  .home-row { display: grid; grid-template-columns: 1.15fr 1fr; }
+  .home-row .btn { padding-inline: .35rem; font-size: .83rem; text-align: center; }
 }
